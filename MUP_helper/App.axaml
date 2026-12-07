@@ -1,0 +1,129 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MUP_helper.ViewModels"
+             x:Class="MUP_helper.App"
+             RequestedThemeVariant="Light">
+    <Application.Styles>
+        <FluentTheme />
+
+        <Style Selector="Button.nav">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="Padding" Value="14,10" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource SidebarTextBrush}" />
+        </Style>
+        <Style Selector="Button.nav /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Foreground" Value="{DynamicResource SidebarTextBrush}" />
+        </Style>
+        <Style Selector="Button.nav:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource NavHoverBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource SidebarTextBrush}" />
+        </Style>
+        <Style Selector="Button.nav:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource NavPressedBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource SidebarTextBrush}" />
+        </Style>
+    </Application.Styles>
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="AppBackgroundBrush" Color="#F1F3F6" />
+                    <SolidColorBrush x:Key="CardBackgroundBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="CardBorderBrush" Color="#DDE2EA" />
+                    <SolidColorBrush x:Key="TopBarBackgroundBrush" Color="#202C3B" />
+                    <SolidColorBrush x:Key="SidebarBackgroundBrush" Color="#29394D" />
+                    <SolidColorBrush x:Key="SidebarTextBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="SidebarHeaderBrush" Color="#B9C9DC" />
+                    <SolidColorBrush x:Key="NavHoverBrush" Color="#3A4D66" />
+                    <SolidColorBrush x:Key="NavPressedBrush" Color="#46607F" />
+                    <SolidColorBrush x:Key="SecondaryTextBrush" Color="#5B6676" />
+                    <SolidColorBrush x:Key="PreviewBackdropBrush" Color="#E6E9EE" />
+
+                    <Color x:Key="SystemAccentColor">#2563EB</Color>
+                    <Color x:Key="SystemAccentColorDark1">#1E55C9</Color>
+                    <Color x:Key="SystemAccentColorDark2">#1946A8</Color>
+                    <Color x:Key="SystemAccentColorDark3">#143886</Color>
+                    <Color x:Key="SystemAccentColorLight1">#4F7FF0</Color>
+                    <Color x:Key="SystemAccentColorLight2">#7A9FF4</Color>
+                    <Color x:Key="SystemAccentColorLight3">#A5BFF8</Color>
+                </ResourceDictionary>
+
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="AppBackgroundBrush" Color="#12161C" />
+                    <SolidColorBrush x:Key="CardBackgroundBrush" Color="#1C222B" />
+                    <SolidColorBrush x:Key="CardBorderBrush" Color="#2B3340" />
+                    <SolidColorBrush x:Key="TopBarBackgroundBrush" Color="#0C1015" />
+                    <SolidColorBrush x:Key="SidebarBackgroundBrush" Color="#161B22" />
+                    <SolidColorBrush x:Key="SidebarTextBrush" Color="#E6EAF0" />
+                    <SolidColorBrush x:Key="SidebarHeaderBrush" Color="#8B97A8" />
+                    <SolidColorBrush x:Key="NavHoverBrush" Color="#232B36" />
+                    <SolidColorBrush x:Key="NavPressedBrush" Color="#2E3846" />
+                    <SolidColorBrush x:Key="SecondaryTextBrush" Color="#9AA6B5" />
+                    <SolidColorBrush x:Key="PreviewBackdropBrush" Color="#0E1218" />
+
+                    <Color x:Key="SystemAccentColor">#4C8DF6</Color>
+                    <Color x:Key="SystemAccentColorDark1">#3F7BE0</Color>
+                    <Color x:Key="SystemAccentColorDark2">#3568C0</Color>
+                    <Color x:Key="SystemAccentColorDark3">#2B559F</Color>
+                    <Color x:Key="SystemAccentColorLight1">#6BA0F8</Color>
+                    <Color x:Key="SystemAccentColorLight2">#8DB6FA</Color>
+                    <Color x:Key="SystemAccentColorLight3">#B0CDFC</Color>
+                </ResourceDictionary>
+
+                <ResourceDictionary x:Key="{x:Static vm:SettingsViewModel.BlueprintVariant}">
+                    <SolidColorBrush x:Key="AppBackgroundBrush" Color="#0E2A59" />
+                    <SolidColorBrush x:Key="CardBackgroundBrush" Color="#143768" />
+                    <SolidColorBrush x:Key="CardBorderBrush" Color="#2F5A9B" />
+                    <SolidColorBrush x:Key="TopBarBackgroundBrush" Color="#08193A" />
+                    <SolidColorBrush x:Key="SidebarBackgroundBrush" Color="#0B2147" />
+                    <SolidColorBrush x:Key="SidebarTextBrush" Color="#FFFFFF" />
+                    <SolidColorBrush x:Key="SidebarHeaderBrush" Color="#8FB4E8" />
+                    <SolidColorBrush x:Key="NavHoverBrush" Color="#1B4585" />
+                    <SolidColorBrush x:Key="NavPressedBrush" Color="#24569F" />
+                    <SolidColorBrush x:Key="SecondaryTextBrush" Color="#A9C8F2" />
+                    <SolidColorBrush x:Key="PreviewBackdropBrush" Color="#0A1F45" />
+
+                    <Color x:Key="SystemAccentColor">#5AB0FF</Color>
+                    <Color x:Key="SystemAccentColorDark1">#4A9BEA</Color>
+                    <Color x:Key="SystemAccentColorDark2">#3A84CF</Color>
+                    <Color x:Key="SystemAccentColorDark3">#2D6CB0</Color>
+                    <Color x:Key="SystemAccentColorLight1">#7BC0FF</Color>
+                    <Color x:Key="SystemAccentColorLight2">#9CD0FF</Color>
+                    <Color x:Key="SystemAccentColorLight3">#BEE0FF</Color>
+
+                    <SolidColorBrush x:Key="TextControlBackground" Color="#0E2A59" />
+                    <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#12336B" />
+                    <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#0E2A59" />
+                    <SolidColorBrush x:Key="TextControlBorderBrush" Color="#3C6DB5" />
+                    <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#5A8BD0" />
+                    <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#5AB0FF" />
+
+                    <SolidColorBrush x:Key="ComboBoxBackground" Color="#0E2A59" />
+                    <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="#12336B" />
+                    <SolidColorBrush x:Key="ComboBoxBackgroundPressed" Color="#0B2147" />
+                    <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="#3C6DB5" />
+                    <SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="#5A8BD0" />
+                    <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="#0F2F63" />
+                    <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="#3C6DB5" />
+
+                    <SolidColorBrush x:Key="ButtonBackground" Color="#1B4585" />
+                    <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#24569F" />
+                    <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#2D68BF" />
+                    <SolidColorBrush x:Key="ButtonBorderBrush" Color="#3C6DB5" />
+                    <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#5A8BD0" />
+                    <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="#5AB0FF" />
+
+                    <SolidColorBrush x:Key="FlyoutPresenterBackground" Color="#0F2F63" />
+                    <SolidColorBrush x:Key="FlyoutBorderThemeBrush" Color="#3C6DB5" />
+                </ResourceDictionary>
+
+            </ResourceDictionary.ThemeDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

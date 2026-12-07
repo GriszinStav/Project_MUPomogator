@@ -1,0 +1,95 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MUP_helper.ViewModels"
+             x:Class="MUP_helper.Views.Pages.HomeView"
+             x:DataType="vm:HomeViewModel">
+    <ScrollViewer>
+        <StackPanel Spacing="20">
+            <StackPanel Spacing="5">
+                <TextBlock Text="{Binding WelcomeMessage}"
+                           FontSize="30"
+                           FontWeight="Bold" />
+                <TextBlock Text="{Binding Description}"
+                           FontSize="16"
+                           Foreground="{DynamicResource SecondaryTextBrush}" />
+            </StackPanel>
+
+            <Grid ColumnDefinitions="*,*"
+                  RowDefinitions="140,140"
+                  ColumnSpacing="14"
+                  RowSpacing="14">
+                <Button Grid.Row="0" Grid.Column="0" Command="{Binding OpenTicketsCommand}"
+                        HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                        HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"
+                        Padding="0" BorderThickness="0" Background="Transparent"
+                        CornerRadius="12" Cursor="Hand">
+                    <Border Background="{DynamicResource CardBackgroundBrush}"
+                            BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1"
+                            CornerRadius="12" Padding="20">
+                        <StackPanel Spacing="10">
+                            <TextBlock Text="🎟" FontSize="25" />
+                            <TextBlock Text="Экзаменационные билеты"
+                                       FontSize="19" FontWeight="Bold" />
+                            <TextBlock Text="Создание и редактирование"
+                                       Foreground="{DynamicResource SecondaryTextBrush}" />
+                        </StackPanel>
+                    </Border>
+                </Button>
+
+                <Button Grid.Row="0" Grid.Column="1" Command="{Binding OpenStatementsCommand}"
+                        HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                        HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"
+                        Padding="0" BorderThickness="0" Background="Transparent"
+                        CornerRadius="12" Cursor="Hand">
+                    <Border Background="{DynamicResource CardBackgroundBrush}"
+                            BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1"
+                            CornerRadius="12" Padding="20">
+                        <StackPanel Spacing="10">
+                            <TextBlock Text="📋" FontSize="25" />
+                            <TextBlock Text="Ведомости"
+                                       FontSize="19" FontWeight="Bold" />
+                            <TextBlock Text="Результаты аттестации"
+                                       Foreground="{DynamicResource SecondaryTextBrush}" />
+                        </StackPanel>
+                    </Border>
+                </Button>
+
+                <Button Grid.Row="1" Grid.Column="0" Command="{Binding OpenStudentsCommand}"
+                        HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                        HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"
+                        Padding="0" BorderThickness="0" Background="Transparent"
+                        CornerRadius="12" Cursor="Hand">
+                    <Border Background="{DynamicResource CardBackgroundBrush}"
+                            BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1"
+                            CornerRadius="12" Padding="20">
+                        <StackPanel Spacing="10">
+                            <TextBlock Text="👥" FontSize="25" />
+                            <TextBlock Text="Студенты"
+                                       FontSize="19" FontWeight="Bold" />
+                            <TextBlock Text="Управление контингентом"
+                                       Foreground="{DynamicResource SecondaryTextBrush}" />
+                        </StackPanel>
+                    </Border>
+                </Button>
+
+                <Button Grid.Row="1" Grid.Column="1" Command="{Binding OpenDisciplinesCommand}"
+                        HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                        HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"
+                        Padding="0" BorderThickness="0" Background="Transparent"
+                        CornerRadius="12" Cursor="Hand">
+                    <Border Background="{DynamicResource CardBackgroundBrush}"
+                            BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1"
+                            CornerRadius="12" Padding="20">
+                        <StackPanel Spacing="10">
+                            <TextBlock Text="📚" FontSize="25" />
+                            <TextBlock Text="Дисциплины"
+                                       FontSize="19" FontWeight="Bold" />
+                            <TextBlock Text="Учебные материалы"
+                                       Foreground="{DynamicResource SecondaryTextBrush}" />
+                        </StackPanel>
+                    </Border>
+                </Button>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

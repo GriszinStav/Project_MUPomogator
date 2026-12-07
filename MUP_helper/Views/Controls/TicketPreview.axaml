@@ -1,0 +1,125 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:models="using:MUP_helper.Models"
+             x:Class="MUP_helper.Views.Controls.TicketPreview"
+             x:DataType="models:ExamTicket">
+    <Border Width="595" MinHeight="842"
+            Background="White" TextElement.Foreground="Black"
+            BorderBrush="#C8CDD4" BorderThickness="1"
+            Padding="45,40,45,40"
+            HorizontalAlignment="Center">
+        <Grid RowDefinitions="*,Auto">
+
+            <StackPanel Grid.Row="0" Spacing="16">
+                <TextBlock Text="{Binding OrganizationName}"
+                           TextAlignment="Center" TextWrapping="Wrap"
+                           FontSize="13" FontWeight="SemiBold" />
+
+                <Grid ColumnDefinitions="*,*,*">
+                    <Border Grid.Column="0" BorderBrush="Black"
+                            BorderThickness="1,1,0,1" Padding="8">
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="РАССМОТРЕНО" FontWeight="Bold" FontSize="11" />
+                            <TextBlock Text="{Binding ReviewedBy}" FontSize="11"
+                                       TextWrapping="Wrap" Margin="0,4,0,0" />
+                            <TextBlock Text="{Binding ProtocolText}" FontSize="11" />
+                            <TextBlock Text="{Binding ReviewDateText}" FontSize="11" />
+                            <TextBlock Text="{Binding ChairmanLine}" FontSize="11"
+                                       Margin="0,10,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="1" BorderBrush="Black"
+                            BorderThickness="1,1,0,1" Padding="8">
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="ЭКЗАМЕНАЦИОННЫЙ БИЛЕТ" FontWeight="Bold" FontSize="11"
+                                       TextAlignment="Center" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding Discipline}" FontSize="11"
+                                       TextAlignment="Center" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding Topic}" FontSize="11"
+                                       TextAlignment="Center" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="2" BorderBrush="Black"
+                            BorderThickness="1" Padding="8">
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="СОГЛАСОВАНО" FontWeight="Bold" FontSize="11" />
+                            <TextBlock Text="{Binding ApprovedBy}" FontSize="11"
+                                       TextWrapping="Wrap" Margin="0,4,0,0" />
+                            <TextBlock Text="{Binding DateText}" FontSize="11" />
+                            <TextBlock Text="{Binding ApproverLine}" FontSize="11"
+                                       TextWrapping="Wrap" Margin="0,10,0,0" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <TextBlock Text="{Binding Number, StringFormat='Билет № {0}'}"
+                           FontSize="16" FontWeight="Bold"
+                           HorizontalAlignment="Center" />
+
+                <TextBlock Text="Теоретические вопросы:" FontSize="12" FontWeight="Bold"
+                           IsVisible="{Binding HasTheory}" />
+
+                <ItemsControl ItemsSource="{Binding TheoryQuestions}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Spacing="8" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="models:TicketQuestion">
+                            <Grid ColumnDefinitions="26,*">
+                                <TextBlock Text="{Binding Number, StringFormat='{}{0}.'}"
+                                           FontSize="12" />
+                                <TextBlock Grid.Column="1" Text="{Binding Text}"
+                                           FontSize="12" TextWrapping="Wrap" />
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <TextBlock Text="Практические задания:" FontSize="12" FontWeight="Bold"
+                           IsVisible="{Binding HasPractice}" />
+
+                <ItemsControl ItemsSource="{Binding PracticeQuestions}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Spacing="8" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="models:TicketQuestion">
+                            <Grid ColumnDefinitions="26,*">
+                                <TextBlock Text="{Binding Number, StringFormat='{}{0}.'}"
+                                           FontSize="12" />
+                                <TextBlock Grid.Column="1" Text="{Binding Text}"
+                                           FontSize="12" TextWrapping="Wrap" />
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+
+            <Grid Grid.Row="1" Margin="0,30,0,0"
+                  ColumnDefinitions="Auto,150,20,200"
+                  RowDefinitions="Auto,Auto">
+                <TextBlock Grid.Column="0" Text="Преподаватель"
+                           FontSize="12" VerticalAlignment="Bottom" Margin="0,0,12,2" />
+
+                <Border Grid.Column="1" BorderBrush="Black" BorderThickness="0,0,0,1"
+                        MinHeight="20" />
+                <TextBlock Grid.Row="1" Grid.Column="1" Text="(подпись)"
+                           FontSize="9" HorizontalAlignment="Center" />
+
+                <Border Grid.Column="3" BorderBrush="Black" BorderThickness="0,0,0,1"
+                        MinHeight="20">
+                    <TextBlock Text="{Binding TeacherName}" FontSize="12"
+                               HorizontalAlignment="Center" VerticalAlignment="Bottom" />
+                </Border>
+                <TextBlock Grid.Row="1" Grid.Column="3" Text="(расшифровка подписи)"
+                           FontSize="9" HorizontalAlignment="Center" />
+            </Grid>
+        </Grid>
+    </Border>
+</UserControl>

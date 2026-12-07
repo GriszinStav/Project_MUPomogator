@@ -1,0 +1,103 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MUP_helper.ViewModels"
+             x:Class="MUP_helper.Views.Pages.SettingsView"
+             x:DataType="vm:SettingsViewModel">
+    <StackPanel Spacing="18">
+        <StackPanel Spacing="5">
+            <TextBlock Text="Настройки"
+                       FontSize="28" FontWeight="Bold" />
+            <TextBlock Text="Настройка приложения МУПомогатор"
+                       Foreground="{DynamicResource SecondaryTextBrush}" />
+        </StackPanel>
+
+        <Border Background="{DynamicResource CardBackgroundBrush}"
+                BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1"
+                CornerRadius="12" Padding="20">
+            <StackPanel Spacing="12">
+                <TextBlock Text="Внешний вид"
+                           FontSize="20" FontWeight="Bold" />
+                <TextBlock Text="Тема оформления"
+                           Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" />
+                <ComboBox ItemsSource="{Binding ThemeOptions}"
+                          SelectedItem="{Binding SelectedTheme, Mode=TwoWay}"
+                          Width="280">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ThemeOption">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <Border Width="34" Height="20" CornerRadius="4"
+                                        Background="{Binding PreviewBackground}"
+                                        BorderBrush="{Binding PreviewAccent}"
+                                        BorderThickness="2" />
+                                <TextBlock Text="{Binding Title}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+                <TextBlock Text="{Binding SelectedTheme.Description}"
+                           Foreground="{DynamicResource SecondaryTextBrush}" />
+            </StackPanel>
+        </Border>
+
+        <Border Background="{DynamicResource CardBackgroundBrush}"
+                BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1"
+                CornerRadius="12" Padding="20">
+            <StackPanel Spacing="12">
+                <TextBlock Text="Экзаменационные билеты"
+                           FontSize="20" FontWeight="Bold" />
+                <TextBlock Text="Максимальное количество вопросов в одном билете"
+                           Foreground="{DynamicResource SecondaryTextBrush}" FontSize="12" />
+
+                <Grid ColumnDefinitions="220,Auto" RowDefinitions="Auto,Auto" RowSpacing="10">
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Теоретические вопросы"
+                               VerticalAlignment="Center" />
+                    <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Spacing="6">
+                        <Button Width="36" Content="−" HorizontalContentAlignment="Center"
+                                Command="{Binding DecreaseTheoryCommand}" />
+                        <NumericUpDown Width="90" ShowButtonSpinner="False"
+                                       HorizontalContentAlignment="Center"
+                                       Minimum="{Binding MinTheoryQuestions}"
+                                       Maximum="{Binding TheoryCeiling}"
+                                       ParsingNumberStyle="None"
+                                       Increment="1" FormatString="0"
+                                       Value="{Binding MaxTheoryQuestions, Mode=TwoWay}" />
+                        <Button Width="36" Content="+" HorizontalContentAlignment="Center"
+                                Command="{Binding IncreaseTheoryCommand}" />
+                    </StackPanel>
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Практические задания"
+                               VerticalAlignment="Center" />
+                    <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Spacing="6">
+                        <Button Width="36" Content="−" HorizontalContentAlignment="Center"
+                                Command="{Binding DecreasePracticeCommand}" />
+                        <NumericUpDown Width="90" ShowButtonSpinner="False"
+                                       HorizontalContentAlignment="Center"
+                                       Minimum="{Binding MinPracticeQuestions}"
+                                       Maximum="{Binding PracticeCeiling}"
+                                       ParsingNumberStyle="None"
+                                       Increment="1" FormatString="0"
+                                       Value="{Binding MaxPracticeQuestions, Mode=TwoWay}" />
+                        <Button Width="36" Content="+" HorizontalContentAlignment="Center"
+                                Command="{Binding IncreasePracticeCommand}" />
+                    </StackPanel>
+                </Grid>
+
+                <TextBlock Text="Допустимо от 2 до 64 теоретических вопросов и от 1 до 32 практических заданий: ноль и отрицательные значения ввести нельзя. Уже созданные билеты не меняются: если в них больше вопросов, просто нельзя добавить новые."
+                           TextWrapping="Wrap"
+                           Foreground="{DynamicResource SecondaryTextBrush}" />
+            </StackPanel>
+        </Border>
+
+        <Border Background="{DynamicResource CardBackgroundBrush}"
+                BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1"
+                CornerRadius="12" Padding="20">
+            <StackPanel Spacing="8">
+                <TextBlock Text="О программе"
+                           FontSize="20" FontWeight="Bold" />
+                <TextBlock Text="МУПомогатор — помощник работника администрации колледжа" />
+                <TextBlock Text="Версия 0.1.0" Foreground="{DynamicResource SecondaryTextBrush}" />
+                <TextBlock Text=".NET 10 / Avalonia UI" Foreground="{DynamicResource SecondaryTextBrush}" />
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

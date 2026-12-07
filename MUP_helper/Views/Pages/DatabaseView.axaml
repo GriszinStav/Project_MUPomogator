@@ -1,0 +1,252 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MUP_helper.ViewModels"
+             xmlns:models="using:MUP_helper.Models"
+             x:Class="MUP_helper.Views.Pages.DatabaseView"
+             x:DataType="vm:DatabaseViewModel">
+    <UserControl.Resources>
+        <!-- Иконки Material Design: карандаш и галочка -->
+        <StreamGeometry x:Key="PencilIcon">M20.71,7.04C21.1,6.65 21.1,6 20.71,5.63L18.37,3.29C18,2.9 17.35,2.9 16.96,3.29L15.12,5.12L18.87,8.87M3,17.25V21H6.75L17.81,9.93L14.06,6.18L3,17.25Z</StreamGeometry>
+        <StreamGeometry x:Key="CheckIcon">M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z</StreamGeometry>
+    </UserControl.Resources>
+    <Grid RowDefinitions="Auto,*" RowSpacing="16">
+        <StackPanel Spacing="5">
+            <TextBlock Text="База данных"
+                       FontSize="28" FontWeight="Bold" />
+            <TextBlock Text="Студенты, группы, дисциплины и преподаватели для билетов и ведомостей"
+                       Foreground="{DynamicResource SecondaryTextBrush}" />
+        </StackPanel>
+
+        <Border Grid.Row="1" Background="{DynamicResource CardBackgroundBrush}" CornerRadius="12" Padding="16">
+            <TabControl SelectedIndex="{Binding SelectedTabIndex, Mode=TwoWay}">
+
+                <TabItem Header="Студенты">
+                    <Grid RowDefinitions="Auto,Auto,*" RowSpacing="10" Margin="0,12,0,0">
+                        <Button Content="+ Добавить студента"
+                                HorizontalAlignment="Left"
+                                Command="{Binding AddStudentCommand}" />
+
+                        <Grid Grid.Row="1" ColumnDefinitions="*,140,200,76" ColumnSpacing="10" Margin="4,0,16,0">
+                            <TextBlock Text="ФИО" FontWeight="Bold" />
+                            <TextBlock Grid.Column="1" Text="№ зачетной книжки" FontWeight="Bold" />
+                            <TextBlock Grid.Column="2" Text="Группа" FontWeight="Bold" />
+                        </Grid>
+
+                        <ScrollViewer Grid.Row="2">
+                            <ItemsControl ItemsSource="{Binding Students}" Margin="0,0,12,0">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Spacing="6" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="models:Student">
+                                        <Grid ColumnDefinitions="*,140,200,76" ColumnSpacing="10">
+                                            <TextBox IsEnabled="{Binding IsEditing}" Text="{Binding FullName, Mode=TwoWay}"
+                                                     PlaceholderText="Фамилия Имя Отчество" />
+                                            <TextBox IsEnabled="{Binding IsEditing}" Grid.Column="1"
+                                                     Text="{Binding RecordBookNumber, Mode=TwoWay}" />
+                                            <AutoCompleteBox IsEnabled="{Binding IsEditing}" Grid.Column="2"
+                                                             ItemsSource="{Binding $parent[UserControl].((vm:DatabaseViewModel)DataContext).Data.GroupNames}"
+                                                             Text="{Binding GroupName, Mode=TwoWay}"
+                                                             FilterMode="Contains"
+                                                             MinimumPrefixLength="0" />
+                                            <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="6">
+                                                <Button Width="34" Padding="0" HorizontalContentAlignment="Center"
+                                                        IsVisible="{Binding !IsEditing}" ToolTip.Tip="Редактировать"
+                                                        Command="{Binding $parent[UserControl].((vm:DatabaseViewModel)DataContext).BeginEditCommand}"
+                                                        CommandParameter="{Binding}">
+                                                    <PathIcon Width="14" Height="14" Data="{StaticResource PencilIcon}" />
+                                                </Button>
+                                                <Button Width="34" Padding="0" HorizontalContentAlignment="Center"
+                                                        IsVisible="{Binding IsEditing}" ToolTip.Tip="Готово"
+                                                        Command="{Binding $parent[UserControl].((vm:DatabaseViewModel)DataContext).CommitEditCommand}"
+                                                        CommandParameter="{Binding}">
+                                                    <PathIcon Width="14" Height="14" Data="{StaticResource CheckIcon}" />
+                                                </Button>
+                                                <Button Width="34" Padding="0" Content="✕" HorizontalContentAlignment="Center"
+                                                        IsVisible="{Binding !IsEditing}" ToolTip.Tip="Удалить"
+                                                        Command="{Binding $parent[UserControl].((vm:DatabaseViewModel)DataContext).RemoveStudentCommand}"
+                                                        CommandParameter="{Binding}" />
+                                                <Button Width="34" Padding="0" Content="✕" HorizontalContentAlignment="Center"
+                                                        IsVisible="{Binding IsEditing}" ToolTip.Tip="Отменить изменения"
+                                                        Command="{Binding $parent[UserControl].((vm:DatabaseViewModel)DataContext).CancelEditCommand}"
+                                                        CommandParameter="{Binding}" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="Группы">
+                    <Grid RowDefinitions="Auto,Auto,*" RowSpacing="10" Margin="0,12,0,0">
+                        <Button Content="+ Добавить группу"
+                                HorizontalAlignment="Left"
+                                Command="{Binding AddGroupCommand}" />
+
+                        <Grid Grid.Row="1" ColumnDefinitions="180,*,130,76" ColumnSpacing="10" Margin="4,0,16,0">
+                            <TextBlock Text="Название группы" FontWeight="Bold" />
+                            <TextBlock Grid.Column="1" Text="Профессия / специальность" FontWeight="Bold" />
+                            <TextBlock Grid.Column="2" Text="Форма обучения" FontWeight="Bold" />
+                        </Grid>
+
+                        <ScrollViewer Grid.Row="2">
+                            <ItemsControl ItemsSource="{Binding Groups}" Margin="0,0,12,0">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Spacing="6" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="models:StudyGroup">
+                                        <Grid ColumnDefinitions="180,*,130,76" ColumnSpacing="10">
+                                            <TextBox IsEnabled="{Binding IsEditing}" Text="{Binding Name, Mode=TwoWay}"
+                                                     PlaceholderText="9/1-РПО-25/1" />
+                                            <TextBox IsEnabled="{Binding IsEditing}" Grid.Column="1"
+                                                     Text="{Binding Specialty, Mode=TwoWay}" />
+                                            <ComboBox IsEnabled="{Binding IsEditing}" Grid.Column="2"
+                                                      ItemsSource="{x:Static models:StudyGroup.StudyFormOptions}"
+                                                      SelectedItem="{Binding StudyForm, Mode=TwoWay}"
+                                                      HorizontalAlignment="Stretch" />
+                                            <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="6">
+                                                <Button Width="34" Padding="0" HorizontalContentAlignment="Center"
+                                                        IsVisible="{Binding !IsEditing}" ToolTip.Tip="Редактировать"
+                                                        Command="{Binding $parent[UserControl].((vm:DatabaseViewModel)DataContext).BeginEditCommand}"
+                                                        CommandParameter="{Binding}">
+                                                    <PathIcon Width="14" Height="14" Data="{StaticResource PencilIcon}" />
+                                                </Button>
+                                                <Button Width="34" Padding="0" HorizontalContentAlignment="Center"
+                                                        IsVisible="{Binding IsEditing}" ToolTip.Tip="Готово"
+                                                        Command="{Binding $parent[UserControl].((vm:DatabaseViewModel)DataContext).CommitEditCommand}"
+                                                        CommandParameter="{Binding}">
+                                                    <PathIcon Width="14" Height="14" Data="{StaticResource CheckIcon}" />
+                                                </Button>
+                                                <Button Width="34" Padding="0" Content="✕" HorizontalContentAlignment="Center"
+                                                        IsVisible="{Binding !IsEditing}" ToolTip.Tip="Удалить"
+                                                        Command="{Binding $parent[UserControl].((vm:DatabaseViewModel)DataContext).RemoveGroupCommand}"
+                                                        CommandParameter="{Binding}" />
+                                                <Button Width="34" Padding="0" Content="✕" HorizontalContentAlignment="Center"
+                                                        IsVisible="{Binding IsEditing}" ToolTip.Tip="Отменить изменения"
+                                                        Command="{Binding $parent[UserControl].((vm:DatabaseViewModel)DataContext).CancelEditCommand}"
+                                                        CommandParameter="{Binding}" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="Дисциплины">
+                    <Grid RowDefinitions="Auto,Auto,*" RowSpacing="10" Margin="0,12,0,0">
+                        <Button Content="+ Добавить дисциплину"
+                                HorizontalAlignment="Left"
+                                Command="{Binding AddDisciplineCommand}" />
+
+                        <Grid Grid.Row="1" ColumnDefinitions="*,160,76" ColumnSpacing="10" Margin="4,0,16,0">
+                            <TextBlock Text="Название дисциплины" FontWeight="Bold" />
+                            <TextBlock Grid.Column="1" Text="Трудоемкость (час)" FontWeight="Bold" />
+                        </Grid>
+
+                        <ScrollViewer Grid.Row="2">
+                            <ItemsControl ItemsSource="{Binding Disciplines}" Margin="0,0,12,0">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Spacing="6" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="models:Discipline">
+                                        <Grid ColumnDefinitions="*,160,76" ColumnSpacing="10">
+                                            <TextBox IsEnabled="{Binding IsEditing}" Text="{Binding Name, Mode=TwoWay}" />
+                                            <TextBox IsEnabled="{Binding IsEditing}" Grid.Column="1"
+                                                     Text="{Binding TotalHours, Mode=TwoWay}" />
+                                            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6">
+                                                <Button Width="34" Padding="0" HorizontalContentAlignment="Center"
+                                                        IsVisible="{Binding !IsEditing}" ToolTip.Tip="Редактировать"
+                                                        Command="{Binding $parent[UserControl].((vm:DatabaseViewModel)DataContext).BeginEditCommand}"
+                                                        CommandParameter="{Binding}">
+                                                    <PathIcon Width="14" Height="14" Data="{StaticResource PencilIcon}" />
+                                                </Button>
+                                                <Button Width="34" Padding="0" HorizontalContentAlignment="Center"
+                                                        IsVisible="{Binding IsEditing}" ToolTip.Tip="Готово"
+                                                        Command="{Binding $parent[UserControl].((vm:DatabaseViewModel)DataContext).CommitEditCommand}"
+                                                        CommandParameter="{Binding}">
+                                                    <PathIcon Width="14" Height="14" Data="{StaticResource CheckIcon}" />
+                                                </Button>
+                                                <Button Width="34" Padding="0" Content="✕" HorizontalContentAlignment="Center"
+                                                        IsVisible="{Binding !IsEditing}" ToolTip.Tip="Удалить"
+                                                        Command="{Binding $parent[UserControl].((vm:DatabaseViewModel)DataContext).RemoveDisciplineCommand}"
+                                                        CommandParameter="{Binding}" />
+                                                <Button Width="34" Padding="0" Content="✕" HorizontalContentAlignment="Center"
+                                                        IsVisible="{Binding IsEditing}" ToolTip.Tip="Отменить изменения"
+                                                        Command="{Binding $parent[UserControl].((vm:DatabaseViewModel)DataContext).CancelEditCommand}"
+                                                        CommandParameter="{Binding}" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="Преподаватели">
+                    <Grid RowDefinitions="Auto,Auto,*" RowSpacing="10" Margin="0,12,0,0">
+                        <Button Content="+ Добавить преподавателя"
+                                HorizontalAlignment="Left"
+                                Command="{Binding AddTeacherCommand}" />
+
+                        <Grid Grid.Row="1" ColumnDefinitions="*,76" ColumnSpacing="10" Margin="4,0,16,0">
+                            <TextBlock Text="ФИО преподавателя" FontWeight="Bold" />
+                        </Grid>
+
+                        <ScrollViewer Grid.Row="2">
+                            <ItemsControl ItemsSource="{Binding Teachers}" Margin="0,0,12,0">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Spacing="6" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="models:Teacher">
+                                        <Grid ColumnDefinitions="*,76" ColumnSpacing="10">
+                                            <TextBox IsEnabled="{Binding IsEditing}" Text="{Binding FullName, Mode=TwoWay}"
+                                                     PlaceholderText="Фамилия Имя Отчество" />
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
+                                                <Button Width="34" Padding="0" HorizontalContentAlignment="Center"
+                                                        IsVisible="{Binding !IsEditing}" ToolTip.Tip="Редактировать"
+                                                        Command="{Binding $parent[UserControl].((vm:DatabaseViewModel)DataContext).BeginEditCommand}"
+                                                        CommandParameter="{Binding}">
+                                                    <PathIcon Width="14" Height="14" Data="{StaticResource PencilIcon}" />
+                                                </Button>
+                                                <Button Width="34" Padding="0" HorizontalContentAlignment="Center"
+                                                        IsVisible="{Binding IsEditing}" ToolTip.Tip="Готово"
+                                                        Command="{Binding $parent[UserControl].((vm:DatabaseViewModel)DataContext).CommitEditCommand}"
+                                                        CommandParameter="{Binding}">
+                                                    <PathIcon Width="14" Height="14" Data="{StaticResource CheckIcon}" />
+                                                </Button>
+                                                <Button Width="34" Padding="0" Content="✕" HorizontalContentAlignment="Center"
+                                                        IsVisible="{Binding !IsEditing}" ToolTip.Tip="Удалить"
+                                                        Command="{Binding $parent[UserControl].((vm:DatabaseViewModel)DataContext).RemoveTeacherCommand}"
+                                                        CommandParameter="{Binding}" />
+                                                <Button Width="34" Padding="0" Content="✕" HorizontalContentAlignment="Center"
+                                                        IsVisible="{Binding IsEditing}" ToolTip.Tip="Отменить изменения"
+                                                        Command="{Binding $parent[UserControl].((vm:DatabaseViewModel)DataContext).CancelEditCommand}"
+                                                        CommandParameter="{Binding}" />
+                                            </StackPanel>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Grid>
+                </TabItem>
+            </TabControl>
+        </Border>
+    </Grid>
+</UserControl>
